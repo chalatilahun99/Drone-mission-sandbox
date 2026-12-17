@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Mission Sandbox</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="view"></div>
+<aside>
+  <h1>Drone Mission Sandbox</h1>
+  <div id="status" role="status"></div>
+  <button id="fly">Launch drone</button><button id="reset">Reset flight</button>
+  <label>Click on the map to
+    <select id="mode">
+      <option value="build">add or remove a building</option>
+      <option value="nofly">add or remove a no-fly zone</option>
+      <option value="start">move the start</option>
+      <option value="goal">move the target</option>
+    </select>
+  </label>
+  <label>Wind speed: <b id="wsv"></b> m/s<input id="ws" type="range" min="0" max="8" step="1" value="3"></label>
+  <label>Wind blowing toward: <b id="wdv"></b>°<input id="wd" type="range" min="0" max="345" step="15" value="180"></label>
+  <label>Battery: <b id="batv"></b> Wh<input id="bat" type="range" min="1" max="10" step="0.5" value="6"></label>
+  <label><input id="moving" type="checkbox"> Moving obstacle</label>
+  <dl>
+    <dt>Altitude</dt><dd id="alt"></dd>
+    <dt>Ground speed</dt><dd id="spd"></dd>
+    <dt>Heading</dt><dd id="hdg"></dd>
+    <dt>Pitch of path</dt><dd id="pit"></dd>
+    <dt>Crab angle</dt><dd id="crab"></dd>
+    <dt>Distance left</dt><dd id="dist"></dd>
+    <dt>Battery left</dt><dd id="left"></dd>
+    <dt>Needed to finish</dt><dd id="need"></dd>
+  </dl>
+  <p>Drag to rotate, scroll to zoom. Flight plays at 3× speed.</p>
+</aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="sim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
